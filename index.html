@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hex to RGB</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .conv { background: white; padding: 30px; border-radius: 16px; width: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ddd; }
+    #result { margin-top: 15px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="conv">
+    <h3>Hex to RGB</h3>
+    <input type="text" id="hex" placeholder="#ff9ff3" value="#ff9ff3" oninput="convert()">
+    <p id="result">rgb(255, 159, 243)</p>
+  </div>
+  <script>
+    function convert() {
+      let h = document.getElementById('hex').value.replace('#','');
+      if(h.length === 3) h = h.split('').map(x=>x+x).join('');
+      const r = parseInt(h.substr(0,2),16);
+      const g = parseInt(h.substr(2,2),16);
+      const b = parseInt(h.substr(4,2),16);
+      document.getElementById('result').textContent = `rgb(${r}, ${g}, ${b})`;
+    }
+    convert();
+  </script>
+</body>
+</html>
